@@ -12,6 +12,10 @@ const changeFor = (changes, file) => changes[BASELINE_OF[file] ?? file];
 
 // Expected meta values that replace the baseline: { file: { key: value } }.
 const META_CHANGES = {
+  'compare/index.html': {
+    description: 'Compare six Kubernetes interfaces by workflow, deployment and licensing, with links to upstream releases and migration notes for Kubernetes Dashboard and OpenLens.',
+    'og:description': 'Desktop, terminal or shared web UI? Compare six Kubernetes tools by how you work, with upstream sources for each.',
+  },
   // Devesh 2026-10-09: the brand line is "the Kubernetes kernel"
   'index.html': {
     'og:title': 'srelens — The Kubernetes kernel',
@@ -43,6 +47,7 @@ const META_CHANGES = {
 
 // H1s changed on purpose, as exact [from, to] pairs. Devesh 2026-10-09: the homepage H1 becomes the "kernel" line.
 const H1_CHANGES = {
+  'compare/index.html': ['Compare Kubernetes tools without the sales fog.', 'Compare Kubernetes tools by workflow.'],
   'index.html': ['The Kubernetes control room for engineers and AI agents.', 'The Kubernetes kernel for engineers and AI agents.'],
   // Devesh 2026-10-09: v0.16.0 / srectl. The /tui/ H1 ("The terminal control room for Kubernetes.") never named the product, so it stays.
   'docs/tui/index.html': ['srelens-tui Guide & Reference', 'srectl Guide & Reference'],
@@ -203,6 +208,9 @@ const LD_SCREENSHOT_CHANGES = {
 const ldChange = (node, file) => {
   // Devesh 2026-10-09: v0.16.0
   let out = 'softwareVersion' in node ? { ...node, softwareVersion: '0.16.0' } : node;
+  if (file.startsWith('compare/') && ['CollectionPage', 'WebPage'].includes(node['@type'])) {
+    out = { ...out, dateModified: '2026-11-30' };
+  }
   const pictured = new Map(LD_IMAGE_CHANGES[file] ?? []);
   // `image` and `primaryImageOfPage` are a URL string or an ImageObject ({url} or {@id}); the baseline has plain strings.
   const reimage = (v) => (typeof v === 'string' ? pictured.get(v) ?? v

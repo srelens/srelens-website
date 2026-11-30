@@ -537,8 +537,11 @@ h2:hover .heading-anchor, h3:hover .heading-anchor, .heading-anchor:focus-visibl
 .compare-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 14px; }
 .compare-card { display: grid; gap: 8px; align-content: start; color: var(--ink); text-decoration: none; }
 .compare-card:hover { border-color: var(--line-strong); }
+.migration-note { margin-top: 20px; padding: 14px 18px; border-left: 3px solid var(--line-strong); background: var(--sunk); color: var(--ink); font-size: 15px; }
+.matrix-hint { display: none; }
+@media (max-width: 700px) { .matrix-hint { display: block; margin: 0 0 8px; font: 500 12px var(--font-mono); color: var(--muted); } }
 .tool-type { font: 500 12px var(--font-mono); color: var(--brand); }
-.compare-card h2 { font-size: 17px; }
+.compare-card h2, .compare-card h3 { font-size: 17px; }
 .compare-card p { margin: 0; font-size: 15px; color: var(--muted); }
 .card-link { font: 500 13px var(--font-mono); color: var(--brand); }
 @media (max-width: 760px) { .verdict-grid { grid-template-columns: minmax(0, 1fr); } }

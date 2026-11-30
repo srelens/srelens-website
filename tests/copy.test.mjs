@@ -6,6 +6,8 @@ import { baselineFor, BASELINE_OF } from './lib/baseline.mjs';
 // Headings and ids removed on purpose. Only Task 7 decisions may add entries.
 // Format: { 'tui/index.html': ['Heading text', ...] }
 const REMOVED_HEADINGS = {
+  // Freelens is the maintained project; legacy OpenLens binaries are mentioned separately in the card.
+  'compare/index.html': ['srelens vs Freelens / OpenLens'],
   // C07 (claims check): "40+ resource kinds" is reworded to "35 resource kinds + CRDs".
   // Devesh 2026-10-05 owner review (A2, A5): the pod page shows current metrics with YAML a tab away; logs, shells and forwards open as tabs.
   // Devesh 2026-10-09: v0.16.0 / srectl. "srelens-tui in your shell" is "srectl in your shell" (the bento cell keeps its position).

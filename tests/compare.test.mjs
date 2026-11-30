@@ -29,7 +29,7 @@ test('every class used in <main> of the seven compare pages is styled in site.cs
 
 // The shell accents a gradient phrase of four words or fewer and unwraps longer ones; nothing is added by hand.
 const ACCENTS = new Map([
-  [HUB, 'without the sales fog.'],
+  [HUB, 'by workflow.'],
   ['compare/freelens/index.html', 'two open-source Kubernetes IDEs.'],
   ['compare/kubernetes-dashboard/index.html', 'What should replace it?'],
 ]);
@@ -49,7 +49,7 @@ test('comparison tables scroll inside .compare-scroll, and every header cell say
   for (const [file, html] of pages) {
     const tables = [...mainOf(html).matchAll(/<table>[\s\S]*?<\/table>/g)].map((m) => m[0]);
     assert.ok(tables.length >= 1, `${file}: has a table`);
-    assert.equal((mainOf(html).match(/<div class="compare-scroll"><table>/g) ?? []).length, tables.length, `${file}: every table sits in .compare-scroll`);
+    assert.equal((mainOf(html).match(/<div class="compare-scroll"[^>]*>\s*<table>/g) ?? []).length, tables.length, `${file}: every table sits in .compare-scroll`);
     for (const table of tables) {
       assert.doesNotMatch(table, /<th(?![^>]*\sscope="(?:col|row)")[\s>]/, `${file}: a <th> has no scope`);
       const head = table.match(/<thead>([\s\S]*?)<\/thead>/)[1];
@@ -74,6 +74,30 @@ test('/compare/ cards link each of the six guides, in order, and the quick table
   assert.deepEqual(hrefs, GUIDES.map((g) => `/compare/${g}/`));
   const rows = [...mainOf(html).matchAll(/<tbody>([\s\S]*?)<\/tbody>/g)][0][1].match(/<tr>/g);
   assert.equal(rows.length, 6);
+});
+
+test('the hub opens with a sourced, unranked matrix, not product cards', () => {
+  const main = mainOf(pages.get(HUB));
+  assert.ok(main.indexOf('<table>') < main.indexOf('class="compare-cards"'));
+  const matrix = main.match(/<table>([\s\S]*?)<\/table>/)[1];
+  assert.match(matrix, /<caption[\s>]/);
+  assert.match(main, /<div class="compare-scroll"[^>]*tabindex="0"[^>]*role="region"[^>]*aria-labelledby="workflow"/);
+  assert.match(main, /<h2 id="workflow">/);
+  assert.doesNotMatch(matrix, /class="(?:yes|no|srelens-pick)"/);
+  const rows = [...matrix.matchAll(/<tr>\s*<th scope="row">([^<]+)<\/th>([\s\S]*?)<\/tr>/g)];
+  const projects = [
+    ['Aptakube', 'https://aptakube.com/changelog'], ['Freelens', 'https://github.com/freelensapp/freelens/releases/'],
+    ['Headlamp', 'https://github.com/kubernetes-sigs/headlamp/releases/'], ['K9s', 'https://github.com/derailed/k9s/releases/'],
+    ['Lens', 'https://lenshq.io/blog/'], ['srelens', 'https://github.com/srelens/srelens/releases/'],
+  ];
+  assert.deepEqual(rows.map((r) => r[1]), projects.map(([name]) => name));
+  rows.forEach((r, i) => {
+    const cells = [...r[2].matchAll(/<td>([\s\S]*?)<\/td>/g)];
+    assert.equal(cells.length, 3, r[1]);
+    assert.ok(cells[2][1].includes(`href="${projects[i][1]}`), `${r[1]} links its own evidence`);
+  });
+  assert.ok(!matrix.includes('Kubernetes Dashboard') && !matrix.includes('OpenLens'));
+  assert.match(main, /href="https:\/\/kubernetes\.io\/docs\/tasks\/access-application-cluster\/web-ui-dashboard\/"/);
 });
 
 // ---- the six guides --------------------------------------------------------------------------
