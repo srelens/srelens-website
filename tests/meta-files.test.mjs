@@ -2,10 +2,10 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { ROOT, listPages, read, canonical, attr, sitemapUrls } from './lib/site.mjs';
+import { ROOT, listPages, read, canonical, attr, sitemapUrls, ldNodes } from './lib/site.mjs';
 import { PAGES } from '../scripts/pages.mjs';
 
-// Bump with the sitemap when the PR opens on a later date.
+// Site-wide redesign date; individual editorial updates can be newer (JSON-LD dateModified).
 const LASTMOD = '2026-10-09';
 const LLMS = ['llms.txt', 'llms-full.txt'];
 
@@ -18,10 +18,14 @@ test('sitemap lists exactly the canonical of every published page except 404 and
   assert.deepEqual([...sitemapUrls()].sort(), expected);
 });
 
-test('sitemap lastmod is the redesign date on every URL', () => {
-  const dates = [...read('sitemap.xml').matchAll(/<lastmod>([^<]+)<\/lastmod>/g)].map((m) => m[1]);
-  assert.equal(dates.length, sitemapUrls().length);
-  for (const d of dates) assert.equal(d, LASTMOD);
+test('sitemap lastmod reflects newer editorial updates without redating unchanged pages', () => {
+  const entries = [...read('sitemap.xml').matchAll(/<url>\s*<loc>([^<]+)<\/loc>\s*<lastmod>([^<]+)<\/lastmod>/g)];
+  assert.equal(entries.length, sitemapUrls().length);
+  for (const [, loc, lastmod] of entries) {
+    const file = new URL(loc).pathname.slice(1) + 'index.html';
+    const updates = ldNodes(read(file)).map((node) => node.dateModified).filter(Boolean);
+    assert.equal(lastmod, [LASTMOD, ...updates].sort().at(-1), file);
+  }
 });
 
 test('vercel.json agrees with trailing-slash canonicals', () => {

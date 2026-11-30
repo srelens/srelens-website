@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Compare Kubernetes GUIs and Tools — srelens Alternatives Guide</title>
-  <meta name="description" content="Compare srelens with Lens, Freelens, OpenLens, Headlamp, K9s, Aptakube, and Kubernetes Dashboard to find the right Kubernetes interface.">
+  <meta name="description" content="Compare six Kubernetes interfaces by workflow, deployment and licensing, with links to upstream releases and migration notes for Kubernetes Dashboard and OpenLens.">
   <link rel="canonical" href="https://srelens.com/compare/">
   <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
   <meta name="theme-color" content="#0f0d14">
@@ -24,11 +24,11 @@
   <meta property="og:url" content="https://srelens.com/compare/">
   <meta property="og:site_name" content="srelens">
   <meta property="og:title" content="Compare Kubernetes GUIs and Tools">
-  <meta property="og:description" content="Practical comparisons for Lens, Headlamp, K9s, Freelens, Aptakube, and Kubernetes Dashboard users.">
+  <meta property="og:description" content="Desktop, terminal or shared web UI? Compare six Kubernetes tools by how you work, with upstream sources for each.">
   <meta property="og:image" content="https://srelens.com/assets/og/og-compare.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="srelens.com/compare/: Compare Kubernetes tools without the sales fog.">
+  <meta property="og:image:alt" content="srelens.com/compare/: Compare Kubernetes tools by workflow.">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:image" content="https://srelens.com/assets/og/og-compare.png">
   <link rel="icon" type="image/svg+xml" href="/assets/logo-mark.svg">
@@ -39,7 +39,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700&display=swap">
   <link rel="stylesheet" href="/site.css?v=1">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"CollectionPage","name":"Kubernetes tool comparisons","url":"https://srelens.com/compare/","description":"Practical comparisons of srelens with current Kubernetes desktop, terminal, and web interfaces.","isPartOf":{"@type":"WebSite","name":"srelens","url":"https://srelens.com/"}}
+  {"@context":"https://schema.org","@type":"CollectionPage","dateModified":"2026-11-30","name":"Kubernetes tool comparisons","url":"https://srelens.com/compare/","description":"Practical comparisons of srelens with current Kubernetes desktop, terminal, and web interfaces.","isPartOf":{"@type":"WebSite","name":"srelens","url":"https://srelens.com/"}}
   </script>
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"srelens","item":"https://srelens.com/"},{"@type":"ListItem","position":2,"name":"Compare","item":"https://srelens.com/compare/"}]}
@@ -61,36 +61,70 @@
   <main id="main">
     <section class="page-hero"><div class="wrap">
       <nav class="crumbs" aria-label="Breadcrumb"><ol><li><a href="/">srelens</a></li><li><span aria-current="page">compare</span></li></ol></nav>
-      <h1>Compare Kubernetes tools <span class="accent">without the sales fog.</span></h1>
-      <p class="lede">Lens, Headlamp, K9s, Freelens, and Aptakube solve different problems well. These guides compare workflow, deployment, licensing, cluster access, and AI integration so you can choose the right interface—or keep more than one.</p>
-      <div class="comparison-meta"><span>reviewed July 2026</span><span>official sources</span><span>desktop · terminal · web</span></div>
+      <h1>Compare Kubernetes tools <span class="accent">by workflow.</span></h1>
+      <p class="lede">Do you compare staging with production, work over SSH, or need one browser URL for the whole team? Start with where the tool runs, then check the release notes for the work you do.</p>
+      <div class="comparison-meta"><span>Reviewed <time datetime="2026-11-30">30 November 2026</time></span><span>Published by the srelens project</span></div>
     </div></section>
     <section class="section"><div class="wrap">
-      <div class="compare-cards">
-        <a class="compare-card" href="/compare/lens/"><span class="tool-type">Commercial Kubernetes IDE</span><h2>srelens vs Lens / K8sLens</h2><p>Local-first desktop workflow versus Lens Desktop and its wider team platform.</p><span class="card-link">Read comparison →</span></a>
-        <a class="compare-card" href="/compare/headlamp/"><span class="tool-type">Open-source web UI</span><h2>srelens vs Headlamp</h2><p>Native local workspace versus an extensible UI that can run in-cluster or on desktop.</p><span class="card-link">Read comparison →</span></a>
-        <a class="compare-card" href="/compare/k9s/"><span class="tool-type">Terminal &amp; GUI</span><h2>srelens vs K9s</h2><p>Dual-mode desktop workspace and pure-Rust terminal UI versus K9s terminal operations.</p><span class="card-link">Read comparison →</span></a>
-        <a class="compare-card" href="/compare/freelens/"><span class="tool-type">Open-source Kubernetes IDE</span><h2>srelens vs Freelens / OpenLens</h2><p>A Rust/Tauri clean-room app versus the familiar community-maintained Lens-style IDE.</p><span class="card-link">Read comparison →</span></a>
-        <a class="compare-card" href="/compare/aptakube/"><span class="tool-type">Commercial desktop GUI</span><h2>srelens vs Aptakube</h2><p>Two lightweight Tauri clients compared on multi-cluster workflow, openness, and AI access.</p><span class="card-link">Read comparison →</span></a>
-        <a class="compare-card" href="/compare/kubernetes-dashboard/"><span class="tool-type">Migration guide</span><h2>Kubernetes Dashboard alternatives</h2><p>The Dashboard project is archived. Compare local srelens with the recommended web-first path.</p><span class="card-link">See alternatives →</span></a>
-      </div>
-    </div></section>
-    <section class="section"><div class="wrap">
-      <div class="section-head"><p class="eyebrow"><span class="tick">●</span> The short version</p><h2>Pick for the workflow you actually use.</h2></div>
-      <div class="compare-scroll"><table>
-        <thead><tr><th scope="col">Tool</th><th scope="col">Best fit</th><th scope="col">Primary surface</th><th scope="col">Project model</th></tr></thead>
+      <div class="section-head"><p class="eyebrow"><span class="tick">●</span> Six tools, side by side</p><h2 id="workflow">Pick for the workflow you actually use.</h2></div>
+      <p class="matrix-hint" id="table-hint">Scroll sideways to see each release note.</p>
+      <div class="compare-scroll" tabindex="0" role="region" aria-labelledby="workflow" aria-describedby="table-hint"><table>
+        <caption class="visually-hidden">Six Kubernetes tools in alphabetical order, with deployment, license, workflow and release examples.</caption>
+        <thead><tr><th scope="col">Tool</th><th scope="col">Where it runs · license</th><th scope="col">When to consider it</th><th scope="col">From the release notes</th></tr></thead>
         <tbody>
-          <tr><th scope="row">srelens</th><td class="yes">Visual desktop investigation, pure-Rust TUI, and built-in MCP</td><td>Desktop app + Terminal UI (TUI)</td><td>MIT open source</td></tr>
-          <tr><th scope="row">Lens</th><td>Teams using Lens platform and organization features</td><td>Desktop plus services</td><td>Commercial product</td></tr>
-          <tr><th scope="row">Headlamp</th><td>Shared, extensible, in-cluster web access</td><td>Web or desktop</td><td>Apache-2.0 open source</td></tr>
-          <tr><th scope="row">K9s</th><td>Keyboard-first operators living in a terminal</td><td>Terminal UI</td><td>Apache-2.0 open source</td></tr>
-          <tr><th scope="row">Freelens</th><td>Users wanting a community Lens-style IDE</td><td>Desktop app</td><td>Open source</td></tr>
-          <tr><th scope="row">Aptakube</th><td>Polished multi-cluster desktop operations</td><td>Native desktop app</td><td>Commercial license</td></tr>
+          <tr>
+            <th scope="row">Aptakube</th>
+            <td>Desktop · <a href="https://aptakube.com/pricing">free for clusters up to 5 nodes</a>; paid for larger clusters</td>
+            <td>Compare staging and production resources in the same view.</td>
+            <td><a href="https://aptakube.com/changelog#2026-11-18T13:26:30Z-release">1.23.0</a> introduced Workspaces: save a set of cluster contexts, then reopen them together.</td>
+          </tr>
+          <tr>
+            <th scope="row">Freelens</th>
+            <td>Desktop · <a href="https://github.com/freelensapp/freelens">MIT</a></td>
+            <td>Keep the Lens-style interface while investigating a workload in a community-maintained IDE.</td>
+            <td><a href="https://github.com/freelensapp/freelens/releases/tag/v2.1.0">2.1.0</a> combines logs across a workload’s pods and can attach a temporary debug container to one pod.</td>
+          </tr>
+          <tr>
+            <th scope="row">Headlamp</th>
+            <td><a href="https://headlamp.dev/">In-cluster web UI or desktop</a> · Apache-2.0</td>
+            <td>Give a team one browser URL, with Kubernetes RBAC deciding what each person can see.</td>
+            <td><a href="https://github.com/kubernetes-sigs/headlamp/releases/tag/v0.46.0">0.46.0</a> reconnects service port-forwards after pod restarts. Its new device-claims view is alpha and requires the Dynamic Resource Allocation API.</td>
+          </tr>
+          <tr>
+            <th scope="row">K9s</th>
+            <td>Terminal · <a href="https://github.com/derailed/k9s">Apache-2.0</a></td>
+            <td>Inspect resources over SSH and bind <a href="https://k9scli.io/topics/plugins/">your own commands</a> to keys.</td>
+            <td><a href="https://github.com/derailed/k9s/releases/tag/v0.51.0">0.51.0</a> paginates metrics requests on large clusters and disables edit and delete in the XRay view in read-only mode.</td>
+          </tr>
+          <tr>
+            <th scope="row">Lens</th>
+            <td>Desktop · <a href="https://lenshq.io/pricing/">free Personal for eligible users and paid plans</a></td>
+            <td>Review Argo Rollouts in the IDE, or connect an external AI tool to Lens’s local MCP server. Both need Plus, Pro or Enterprise.</td>
+            <td><a href="https://lenshq.io/blog/lens-release-2026-11/">2026.11.1</a> added rollout controls and expanded the MCP server to open resources and manage port-forwards.</td>
+          </tr>
+          <tr>
+            <th scope="row">srelens</th>
+            <td>Desktop, terminal or <a href="https://github.com/srelens/srelens/blob/srelens-v0.18.0/docs/WEB.md">self-hosted web</a> · <a href="https://github.com/srelens/srelens">MIT</a></td>
+            <td>Find a failing workload in the desktop app, or compare clusters in terminal panes. The <a href="/mcp/">local MCP server</a> is another way to access the cluster.</td>
+            <td><a href="https://github.com/srelens/srelens/releases/tag/srelens-v0.18.0">0.18.0</a> added a live cluster problems view, Gateway API support in the desktop UI, and the <code>:mux</code> split view in <code>srectl</code>.</td>
+          </tr>
         </tbody>
       </table></div>
-      <p class="source-note">Comparisons reflect publicly documented capabilities reviewed July 30, 2026. Product names belong to their respective owners; srelens is independently developed and not affiliated with these projects.</p>
+      <p class="source-note">These are examples from released versions, not rankings or performance benchmarks. A feature listed for one tool may also exist in another.</p>
+      <aside class="migration-note" aria-label="Kubernetes Dashboard migration"><strong>Replacing Kubernetes Dashboard?</strong> The project is archived. <a href="https://kubernetes.io/docs/tasks/access-application-cluster/web-ui-dashboard/">Kubernetes recommends considering Headlamp for new installs</a>. The <a href="/compare/kubernetes-dashboard/">migration guide</a> compares Headlamp’s in-cluster deployment with srelens desktop and web modes.</aside>
     </div></section>
-    <section class="final"><p class="eyebrow"><span class="tick">●</span> Try it beside your current tool</p><h2 class="display">Use the tool that gets you to the answer.</h2><p>srelens reads your existing kubeconfig. No account or cluster-side install.</p><div class="hero-actions"><a class="btn btn-primary" href="/download/">Download <span data-version>v0.16.0</span></a><a class="btn btn-ghost" href="/features/">Explore features</a></div></section>
+    <section class="section" aria-labelledby="guides"><div class="wrap">
+      <div class="section-head"><p class="eyebrow"><span class="tick">●</span> Go deeper</p><h2 id="guides">Compare two tools in detail.</h2></div>
+      <div class="compare-cards">
+        <a class="compare-card" href="/compare/lens/"><span class="tool-type">Desktop IDE</span><h3>srelens vs Lens / K8sLens</h3><p>Compare desktop workflows, account requirements and how each app exposes cluster tools to AI clients.</p><span class="card-link">Read comparison →</span></a>
+        <a class="compare-card" href="/compare/headlamp/"><span class="tool-type">Web or desktop</span><h3>srelens vs Headlamp</h3><p>Compare Headlamp in-cluster with self-hosted srelens web mode, or run either app on your desktop.</p><span class="card-link">Read comparison →</span></a>
+        <a class="compare-card" href="/compare/k9s/"><span class="tool-type">Terminal</span><h3>srelens vs K9s</h3><p>Compare the keyboard workflow, Helm inspection and operation over SSH.</p><span class="card-link">Read comparison →</span></a>
+        <a class="compare-card" href="/compare/freelens/"><span class="tool-type">Open-source desktop IDE</span><h3>srelens vs Freelens</h3><p>Compare two desktop clients, including what to use if you still run the old OpenLens binaries.</p><span class="card-link">Read comparison →</span></a>
+        <a class="compare-card" href="/compare/aptakube/"><span class="tool-type">Multi-cluster desktop GUI</span><h3>srelens vs Aptakube</h3><p>See the difference between working in separate cluster panes and combining resources in one view.</p><span class="card-link">Read comparison →</span></a>
+        <a class="compare-card" href="/compare/kubernetes-dashboard/"><span class="tool-type">Migration guide</span><h3>Kubernetes Dashboard alternatives</h3><p>Keep a shared browser URL or switch to per-user clients; the credential model changes with that choice.</p><span class="card-link">See alternatives →</span></a>
+      </div>
+    </div></section>
+    <section class="final"><p class="eyebrow"><span class="tick">●</span> Try it beside your current tool</p><h2 class="display">Use the tool that gets you to the answer.</h2><p>Try the same investigation in two tools with a read-only kubeconfig. Can you find the affected workload, see what changed, and get to its logs?</p><div class="hero-actions"><a class="btn btn-primary" href="/download/">Download srelens</a><a class="btn btn-ghost" href="/features/">Explore srelens features</a></div></section>
   </main>
   <footer class="site-footer">
 <div class="wrap footer-grid">
