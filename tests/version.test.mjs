@@ -5,9 +5,9 @@ import { join } from 'node:path';
 import { ROOT, listPages, read, ldNodes, siteVersion } from './lib/site.mjs';
 
 // Bump with each stable release (tag srelens-vX.Y.Z), together with the pages.
-const RELEASE = '0.16.0';
+const RELEASE = '0.19.0';
 
-const ASSETS = new Set(readFileSync(join(ROOT, 'tests/fixtures/release-v0.16.0-assets.txt'), 'utf8').split(/\r?\n/).filter(Boolean));
+const ASSETS = new Set(readFileSync(join(ROOT, 'tests/fixtures/release-v0.19.0-assets.txt'), 'utf8').split(/\r?\n/).filter(Boolean));
 
 test('the homepage declares the current release', () => {
   assert.equal(siteVersion(), RELEASE);
@@ -34,7 +34,7 @@ test('fallback download links point at the same release', () => {
   }
 });
 
-test('every release download link names an asset that v0.16.0 really published', () => {
+test('every release download link names an asset that v0.19.0 really published', () => {
   for (const file of [...listPages(), 'llms.txt', 'llms-full.txt']) {
     for (const m of read(file).matchAll(/releases\/download\/srelens-v(\d+\.\d+\.\d+)\/([^"'\s)<]+)/g)) {
       assert.equal(m[1], RELEASE, `${file}: ${m[2]}`);
@@ -45,7 +45,7 @@ test('every release download link names an asset that v0.16.0 really published',
 
 // main.js rewrites each [data-asset] link to its template with {v} swapped for the latest release, so a template that names no
 // real asset becomes a dead link the day it runs. Every page is checked, not only /download/ (Task 3 review).
-test('every data-asset template on every page names an asset that v0.16.0 really published', () => {
+test('every data-asset template on every page names an asset that v0.19.0 really published', () => {
   let templates = 0;
   for (const file of listPages()) {
     for (const m of read(file).matchAll(/data-asset="([^"]+)"/g)) {
