@@ -135,8 +135,8 @@ test('/download/ keeps every [data-asset] button with its template and release f
   const links = [...download.matchAll(/<a [^>]*data-asset="([^"]+)"[^>]*>/g)].map((m) => ({ tag: m[0], template: m[1] }));
   assert.equal(links.length, 12);
   for (const { tag, template } of links) {
-    const name = template.replace('{v}', '0.16.0');
-    assert.ok(tag.includes(`href="https://github.com/srelens/srelens/releases/download/srelens-v0.16.0/${name}"`), template);
+    const name = template.replace('{v}', '0.19.0');
+    assert.ok(tag.includes(`href="https://github.com/srelens/srelens/releases/download/srelens-v0.19.0/${name}"`), template);
     assert.ok(tag.includes('rel="noopener"'), template);
   }
   // Devesh 2026-10-09: v0.16.0 / srectl. The terminal archives are srectl-{v}-<target>; main.js rewrites hrefs from these templates.
